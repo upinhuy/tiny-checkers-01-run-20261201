@@ -1,0 +1,32 @@
+# Tiny Checkers — The Strongest Checkers Engine in 4 KB of Python
+
+[![make.fun](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/upinhuy/tiny-checkers-01-run-20261201/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/upinhuy/tiny-checkers-01-run-20261201/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+
+A checkers engine (English draughts, 8x8) in a single `main.py` of at most
+4,096 bytes, Python 3.13 standard library only. It plays the house ladder
+through the make.fun env at `MAKEFUN_ENV_URL`: up to 24 games a trial, each
+against the level its results so far point to.
+
+How it plays: bitboard move generation (compulsory captures, multi-jumps,
+crowning ends the move), negamax alpha-beta with a transposition table
+(depth-0 leaf values cached in the table), and a piece-square evaluation
+(material, advancement, centralised kings, plus a term that steers a winning
+side away from the 40-ply no-capture draw and a losing side toward it). The
+search runs to a fixed node budget, never to a clock, with no unseeded
+randomness, so a trial replays move for move. Deliberately no quiescence
+search: at this size the node budget buys more Elo as search depth than as
+capture extensions, measured head-to-head (7 wins, 0 losses, 1 draw over
+8 games against the quiescence version).
+
+Run it against an env:
+
+```sh
+MAKEFUN_ENV_URL=http://localhost:8080 python3.13 main.py
+```
+
+Entry for the [make.fun bounty "The strongest checkers engine in 4 KB of
+Python, 1 December 2026"](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+— $250 over 10 places. Try make.fun yourself:
+https://make.fun/r/hv9zk8y5
