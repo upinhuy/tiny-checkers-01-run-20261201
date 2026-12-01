@@ -103,7 +103,7 @@ n=lambda t:"".join(F[x%8]+str(x//4+1)for x in t)
 def C(a,b,c,d,s,q):
  ms=gen(a,b,c,d,s)
  if len(ms)==1:return n(ms[0][5])
- ms.sort(reverse=True);BG[0]=27000-720*(a|b|c|d).bit_count()
+ ms.sort(reverse=True);BG[0]=23000-620*(a|b|c|d).bit_count()
  best=ms[0]
  if len(TT)>2e5:TT.clear()
  try:
