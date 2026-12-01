@@ -111,6 +111,7 @@ def C(a,b,c,d,s,q):
    al=-M-1;sc=[]
    for m in ms:
     v=-S(*m[1:5],1-s,D-1,-M-1,-al,(q+1,0)[m[6]>0],1)
+    if v>=al:v=-S(*m[1:5],1-s,D-1,-M-1,M+1,(q+1,0)[m[6]>0],1)
     sc.append((v,m));al=max(al,v)
    ms=[m for v,m in sorted(sc,reverse=1)];best=ms[0]
    if abs(al)>99900:break

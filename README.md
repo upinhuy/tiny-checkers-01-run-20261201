@@ -18,9 +18,10 @@ search runs to a fixed node budget, never to a clock, with no unseeded
 randomness, so a trial replays move for move. At the search horizon it
 extends through forced captures (captures are compulsory in this game,
 so there is no stand-pat to take): a leaf with a capture on is searched
-one ply further, and so on while captures last. Head-to-head the
-extension wins 4-2-2 over the plain version, and it costs nothing
-measurable (better transposition reuse offsets the extra nodes).
+one ply further, and so on while captures last. The root search re-searches any move whose
+null-window value ties or beats the best so far with a full window:
+a null-window value is only a bound, and ranking moves by bounds
+once picked a move worth -129 over one worth +4.
 
 Run it against an env:
 
