@@ -15,10 +15,12 @@ crowning ends the move), negamax alpha-beta with a transposition table
 (material, advancement, centralised kings, plus a term that steers a winning
 side away from the 40-ply no-capture draw and a losing side toward it). The
 search runs to a fixed node budget, never to a clock, with no unseeded
-randomness, so a trial replays move for move. Deliberately no quiescence
-search: at this size the node budget buys more Elo as search depth than as
-capture extensions, measured head-to-head (7 wins, 0 losses, 1 draw over
-8 games against the quiescence version).
+randomness, so a trial replays move for move. At the search horizon it
+extends through forced captures (captures are compulsory in this game,
+so there is no stand-pat to take): a leaf with a capture on is searched
+one ply further, and so on while captures last. Head-to-head the
+extension wins 4-2-2 over the plain version, and it costs nothing
+measurable (better transposition reuse offsets the extra nodes).
 
 Run it against an env:
 

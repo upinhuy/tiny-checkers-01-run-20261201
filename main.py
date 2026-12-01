@@ -86,7 +86,9 @@ def S(a,b,c,d,s,D,x,y,q,p):
  ms=gen(a,b,c,d,s)
  if not ms:return -M+p
  if D<=0:
-  v=ev(a,b,c,d,s,q);TT[k]=(0,0,v,0);return v
+  if ms[0][6]:D=1
+  else:
+   v=ev(a,b,c,d,s,q);TT[k]=(0,0,v,0);return v
  ms.sort(reverse=True)
  if e and e[3]:ms.sort(key=lambda m:m[5]!=e[3])
  ao=x;bo=y;bv=-M;bp=0
